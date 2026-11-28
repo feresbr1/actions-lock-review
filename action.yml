@@ -1,0 +1,58 @@
+name: 'Actions Lock Review'
+description: 'Review actions.lock changes in PRs: rollbacks, impostor commits, repojacking, moved tags, fresh releases, dead runtimes.'
+author: 'feresbr1'
+branding:
+  icon: 'lock'
+  color: 'purple'
+
+inputs:
+  token:
+    description: 'Token used to read the lockfile, look up actions and comment. Needs `pull-requests: write` to comment. Use a token that can read your private actions to review them too.'
+    default: ${{ github.token }}
+    required: false
+  lockfile:
+    description: 'Path of the lockfile in the repository.'
+    default: '.github/workflows/actions.lock'
+    required: false
+  fail-on:
+    description: 'Fail the check when a finding has this severity or higher: critical, high, medium, low, info or never.'
+    default: 'high'
+    required: false
+  min-age-days:
+    description: 'Report locked commits younger than this many days (a cooldown for new releases). 0 turns it off.'
+    default: '3'
+    required: false
+  comment:
+    description: 'Post the review as a pull request comment and keep that one comment updated. The job summary is always written.'
+    default: 'true'
+    required: false
+  mode:
+    description: 'auto (diff on pull_request, merge_group and push; audit otherwise), diff, or audit (review every pin).'
+    default: 'auto'
+    required: false
+  ignore:
+    description: 'Comma- or newline-separated findings to ignore: rule ids (fresh-commit), owner/repo, rule:owner/repo, or owner/*.'
+    default: ''
+    required: false
+  trusted-owners:
+    description: 'Owners whose new actions are not called out as new third-party code, and whose fresh releases are reported as low. The repository owner is always trusted.'
+    default: 'actions,github'
+    required: false
+
+outputs:
+  changed:
+    description: 'true when the lockfile changed (always true in audit mode).'
+  changes:
+    description: 'Number of changed (or, in audit mode, reviewed) dependency entries.'
+  findings:
+    description: 'Number of findings above info.'
+  highest:
+    description: 'Highest finding severity: critical, high, medium, low, info or none.'
+  report:
+    description: 'Path to the full JSON report.'
+  comment-url:
+    description: 'URL of the pull request comment, when one was posted or updated.'
+
+runs:
+  using: 'node24'
+  main: 'dist/index.js'
