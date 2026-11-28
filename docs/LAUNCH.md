@@ -21,7 +21,8 @@ numeric IDs. This action turns each change into "v1.2.2 → v1.4.0, +4 commits, 
 - commits not reachable from their tag (impostor commits)
 - rollbacks (the new commit is older), which `gh actions-lock --verify` doesn't detect
 - release tags moved after locking
-- actions still on node20/16/12, which no longer run
+
+It also warns about actions that still declare node20/16/12, which runners now force onto Node 24.
 
 One workflow step, no account, no checkout, works on fork PRs.
 

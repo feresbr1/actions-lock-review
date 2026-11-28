@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1 - 2026-11-29
+
+- `dead-runtime` is now **medium** (low when found by a repository scan), and its message is
+  corrected. After Node 20 was removed, runners run `node12`/`node16`/`node20` actions on Node 24
+  instead of failing them. 1.0.0 wrongly said the step fails.
+- Actions owned by the repository's own organization are trusted: they're not called out as new
+  third-party code, and their fresh releases are reported as low.
+- CI: lint, types, unit, integration and live API tests; `actions.lock` verification; and the
+  action reviewing this repository's own lockfile.
+
 ## 1.0.0 - 2026-11-28
 
 First release.

@@ -1,5 +1,5 @@
 name: 'Actions Lock Review'
-description: 'Review actions.lock changes in PRs: rollbacks, impostor commits, repojacking, moved tags, fresh releases, dead runtimes.'
+description: 'Review actions.lock changes in PRs: rollbacks, impostor commits, repojacking, moved tags, fresh releases, old runtimes.'
 author: 'feresbr1'
 branding:
   icon: 'lock'

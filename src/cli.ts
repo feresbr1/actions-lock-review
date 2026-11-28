@@ -9,7 +9,7 @@ import { renderTerminal, toJson } from './report/terminal.js';
 import { review, shouldFail } from './review.js';
 import { SEVERITIES, type Severity } from './rules.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 
 const HELP = `actions-lock-review ${VERSION}
 Review changes to your GitHub Actions lockfile (.github/workflows/actions.lock).

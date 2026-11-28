@@ -1,7 +1,7 @@
 {
   "name": "actions-lock-review",
-  "version": "1.0.0",
-  "description": "Review every change to your GitHub Actions lockfile (.github/workflows/actions.lock) in pull requests: rollbacks, impostor commits, swapped repos, fresh releases and dead Node runtimes.",
+  "version": "1.0.1",
+  "description": "Review every change to your GitHub Actions lockfile (.github/workflows/actions.lock) in pull requests: rollbacks, impostor commits, swapped repos, fresh releases and outdated Node runtimes.",
   "keywords": [
     "github-actions",
     "actions-lock",

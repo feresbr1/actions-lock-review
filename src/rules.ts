@@ -255,9 +255,9 @@ export function dependencyFindings(
     if (meta.using && DEAD_NODE.has(meta.using.toLowerCase())) {
       push({
         rule: 'dead-runtime',
-        severity: meta.scanned ? 'medium' : 'high',
-        title: `\`${dep.repo}@${dep.ref}\`${where} runs on ${meta.using}`,
-        detail: `GitHub-hosted runners only run \`node24\` JavaScript actions since Node 20 was removed on 2026-09-23, so this step fails. Move to a release that declares \`node24\`.${meta.scanned ? ' Found by scanning the repository; it matters only if your workflows use this sub-action.' : ''}`,
+        severity: meta.scanned ? 'low' : 'medium',
+        title: `\`${dep.repo}@${dep.ref}\`${where} declares ${meta.using}`,
+        detail: `Node 20 was removed from GitHub-hosted runners on 2026-09-23 and JavaScript actions now run on Node 24, so this action runs on a Node version it was not built or tested for. Upgrade to a release that declares \`node24\`, or replace it if it is unmaintained.${meta.scanned ? ' Found by scanning the repository; it matters only if your workflows use this sub-action.' : ''}`,
       });
     }
     if (

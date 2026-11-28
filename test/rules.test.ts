@@ -152,13 +152,13 @@ describe('dependencyFindings', () => {
     expect(rules(rename, { commit: { date: '2026-11-28T00:00:00Z' } })).toEqual([]);
   });
 
-  it('flags dead Node runtimes and unpinned container images', () => {
+  it('flags outdated Node runtimes and unpinned container images', () => {
     expect(
       rules(bump(), { actions: [{ path: 'action.yml', using: 'node20', scanned: false }] }),
-    ).toEqual(['high:dead-runtime']);
+    ).toEqual(['medium:dead-runtime']);
     expect(
       rules(bump(), { actions: [{ path: 'sub/action.yml', using: 'node16', scanned: true }] }),
-    ).toEqual(['medium:dead-runtime']);
+    ).toEqual(['low:dead-runtime']);
     expect(
       rules(bump(), {
         actions: [

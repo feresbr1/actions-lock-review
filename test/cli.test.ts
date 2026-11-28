@@ -22,7 +22,7 @@ beforeAll(() => {
 describe('CLI (built bundle)', () => {
   it('prints help and version', () => {
     expect(runCli(['--help']).out).toContain('Usage');
-    expect(runCli(['-v']).out.trim()).toBe('1.0.0');
+    expect(runCli(['-v']).out.trim()).toBe('1.0.1');
   });
 
   it('compares two lockfiles offline', () => {

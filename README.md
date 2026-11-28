@@ -40,8 +40,8 @@ looks like an attack.
 | 🔴  | **Impostor commits**: the locked commit isn't in its tag's history                                  | A fork's commit served under the real repo's name                   |
 | 🟠  | **Rollbacks**: the new commit is _older_ than the old one                                           | Brings back fixed bugs; `gh actions-lock --verify` doesn't catch it |
 | 🟠  | **Moved release tags**: `v1.2.3` now points elsewhere                                               | How the tj-actions/changed-files compromise spread                  |
-| 🟠  | **Dead runtimes**: the action declares `node20`/`node16`/`node12`                                   | Removed from runners on 2026-09-23, so the step fails               |
 | 🟡  | **Fresh releases**: commit younger than `min-age-days`                                              | Compromised releases are usually caught within days                 |
+| 🟡  | **Outdated runtimes**: the action declares `node20`/`node16`/`node12`                               | Runners now force it onto Node 24, which it was never tested on     |
 | 🟡  | Archived actions, brand-new repos, unpinned `docker://` images, workflows dropped from the lockfile |                                                                     |
 | ⚪  | New third-party actions, branch-locked entries, refs that moved on                                  |                                                                     |
 
@@ -107,7 +107,7 @@ to the job summary instead of a comment.
 ## Weekly audit
 
 On a `schedule` (or any non-PR event) it audits every pin in the lockfile. That catches tags moved after you
-locked them, actions archived since, and dead runtimes:
+locked them, actions archived since, and outdated runtimes:
 
 ```yaml
 on:
