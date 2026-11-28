@@ -6,13 +6,14 @@
 Every pull request that changes `.github/workflows/actions.lock` gets one readable comment: what changed,
 what the new code is, and whether any of it looks like an attack.
 
-[![CI](https://github.com/feresbr1/actions-lock-review/actions/workflows/ci.yml/badge.svg)](https://github.com/feresbr1/actions-lock-review/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/feresbr1/actions-lock-review)](https://github.com/feresbr1/actions-lock-review/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 </div>
 
-![The comment actions-lock-review posts on a pull request](docs/screenshot.png)
+[![The review actions-lock-review posted on a pull request that downgrades actions/checkout and adds an action that still declares node20](docs/screenshot.png)](https://github.com/feresbr1/actions-lock-review/pull/2)
+
+<sub>The real review on [demo PR #2](https://github.com/feresbr1/actions-lock-review/pull/2), which downgrades `actions/checkout`, adds an action still on `node20`, and adds a third-party action.</sub>
 
 GitHub's [workflow lockfiles](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles)
 (GA since October 2026) pin every action to an exact commit. GitHub's docs also say the lockfile
