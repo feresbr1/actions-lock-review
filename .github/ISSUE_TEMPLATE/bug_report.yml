@@ -1,0 +1,30 @@
+name: Bug report
+description: A wrong, missing or confusing review
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did the review say, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: diff
+    attributes:
+      label: Lockfile diff
+      description: The relevant part of the actions.lock diff (remove anything private), or a link to the public PR.
+      render: diff
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: feresbr1/actions-lock-review@v1.0.0, or CLI --version
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: The step log or CLI output.
+      render: text

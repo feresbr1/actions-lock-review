@@ -1,0 +1,16 @@
+name: Feature or new rule
+description: Suggest a check or an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What risky lockfile change, or what part of reviewing one, isn't covered?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposal
+      description: How should the review report it, and at what severity?

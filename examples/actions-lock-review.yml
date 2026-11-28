@@ -1,0 +1,25 @@
+# Copy to .github/workflows/actions-lock-review.yml, then run `gh actions-lock` so the
+# lockfile covers this workflow too.
+name: Lockfile review
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/actions.lock
+  # Optional: a weekly audit of every pin (moved tags, dead runtimes, archived actions).
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+  pull-requests: write # to comment; without it the review goes to the job summary only
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: feresbr1/actions-lock-review@v1
+        with:
+          fail-on: high # critical | high | medium | low | info | never
+          # min-age-days: 3
+          # ignore: fresh-commit, archived:some-org/old-action
